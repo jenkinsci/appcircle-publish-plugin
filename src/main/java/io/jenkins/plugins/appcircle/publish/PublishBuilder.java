@@ -1,12 +1,12 @@
 package io.jenkins.plugins.appcircle.publish;
 
 import edu.umd.cs.findbugs.annotations.NonNull;
+import hudson.AbortException;
 import hudson.EnvVars;
 import hudson.Extension;
 import hudson.FilePath;
 import hudson.Launcher;
 import hudson.model.AbstractProject;
-import hudson.model.Result;
 import hudson.model.Run;
 import hudson.model.TaskListener;
 import hudson.tasks.BuildStepDescriptor;
@@ -17,7 +17,6 @@ import java.io.IOException;
 import java.net.URISyntaxException;
 import jenkins.tasks.SimpleBuildStep;
 import org.jenkinsci.Symbol;
-import org.json.JSONException;
 import org.json.JSONObject;
 import org.kohsuke.stapler.DataBoundConstructor;
 import org.kohsuke.stapler.DataBoundSetter;
@@ -178,19 +177,26 @@ public class PublishBuilder extends Builder implements SimpleBuildStep {
                 listener.getLogger().println("Publish flow started for profile '" + this.publishProfile + "'.");
                 boolean success = publishService.pollPublishStatus(plat, publishProfileId, appVersionId, listener);
                 if (!success) {
-                    run.setResult(Result.FAILURE);
+                    throw new AbortException("Publish failed for profile '" + this.publishProfile + "'.");
                 }
             }
-        } catch (JSONException e) {
-            listener.getLogger().println(e.getMessage());
-            run.setResult(Result.FAILURE);
+        } catch (AbortException | InterruptedException e) {
+            throw e;
         } catch (URISyntaxException e) {
-            listener.error("Invalid URI: " + e.getMessage());
-            run.setResult(Result.FAILURE);
+            throw new AbortException("Invalid URI: " + e.getMessage());
         } catch (Exception e) {
-            listener.getLogger().println(e.getMessage());
-            run.setResult(Result.FAILURE);
+            if (Thread.interrupted()) {
+                InterruptedException interrupted = new InterruptedException(failureMessage(e));
+                interrupted.initCause(e);
+                throw interrupted;
+            }
+            throw new AbortException(failureMessage(e));
         }
+    }
+
+    private static String failureMessage(Exception e) {
+        String message = e.getMessage();
+        return message == null || message.isBlank() ? e.toString() : message;
     }
 
     Boolean validateFileExtension(String filePath) {
