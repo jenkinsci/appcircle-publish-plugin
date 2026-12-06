@@ -14,7 +14,7 @@
   <version>${changelist}</version>
   <packaging>hpi</packaging>
 
-  <name>Appcircle Publish</name>
+  <name>Appcircle Publish to Stores</name>
   <description>Upload a binary to an Appcircle Publish profile and/or trigger its publish flow.</description>
   <url>https://github.com/jenkinsci/${project.artifactId}-plugin</url>
   <licenses>

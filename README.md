@@ -1,4 +1,4 @@
-## Appcircle Publish
+## Appcircle Publish to Stores
 
 Upload an application binary to an Appcircle **Publish** profile and/or trigger its publish flow (app store publishing) directly from your Jenkins pipeline.
 
@@ -33,7 +33,7 @@ The build step has two independent switches (`upload` and `publish`), both defau
 
 ## How to use
 
-Add the **Appcircle Publish** build step to a Freestyle job (or use the `appcirclePublish` symbol in a Pipeline). Configure:
+Add the **Appcircle Publish to Stores** build step to a Freestyle job (or use the `appcirclePublish` symbol in a Pipeline). Configure:
 
 - **Personal API Token:** Appcircle Personal API Token used to authenticate Appcircle services.
 - **Sub-Organization Name:** optional; the sub-organization that owns the Publish profile. Use it only when the Personal API Token belongs to the root organization.

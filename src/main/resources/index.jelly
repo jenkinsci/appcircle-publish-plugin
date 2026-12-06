@@ -1,4 +1,4 @@
 <?jelly escape-by-default='true'?>
 <div>
-    Upload an application binary to an Appcircle Publish profile and/or trigger its publish flow (app store publishing) directly from your Jenkins pipeline.
+    Upload iOS and Android builds from your CI/CD pipeline to Appcircle Publish to Stores and publish them to the App Store, TestFlight, Google Play, Huawei AppGallery and Microsoft Intune.
 </div>
